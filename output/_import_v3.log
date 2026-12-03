@@ -1,0 +1,48 @@
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2004q1 - 2026q2
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+
+Attaching package: 'data.table'
+
+The following object is masked from 'package:base':
+
+    %notin%
+
+[Import] 开始全季度入库 (2004Q1 - 2026Q2)...
+[Import] 发现 90 个季度目录: 2004Q1 .. 2026Q2
+[Import] 进度 5/90 (2005Q1): 目标报告 0
+[Import] 进度 10/90 (2006Q2): 目标报告 0
+[Import] 进度 15/90 (2007Q3): 目标报告 0
+[Import] 进度 20/90 (2008Q4): 目标报告 3
+[Import] 进度 25/90 (2010Q1): 目标报告 110
+[Import] 进度 30/90 (2011Q2): 目标报告 326
+[Import] 进度 35/90 (2012Q3): 目标报告 124
+[Import] 进度 40/90 (2013Q4): 目标报告 186
+[Import] 进度 45/90 (2015Q1): 目标报告 241
+[Import] 进度 50/90 (2016Q2): 目标报告 307
+[Import] 进度 55/90 (2017Q3): 目标报告 400
+[Import] 进度 60/90 (2018Q4): 目标报告 802
+[Import] 进度 65/90 (2020Q1): 目标报告 970
+[Import] 进度 70/90 (2021Q2): 目标报告 886
+[Import] 进度 75/90 (2022Q3): 目标报告 903
+[Import] 进度 80/90 (2023Q4): 目标报告 1064
+[Import] 进度 85/90 (2025Q1): 目标报告 1307
+[Import] 进度 90/90 (2026Q2): 目标报告 1089
+Warning messages:
+1: In eval(jsub, SDenv, parent.frame()) : NAs introduced by coercion
+2: In eval(jsub, SDenv, parent.frame()) : NAs introduced by coercion
+3: In eval(jsub, SDenv, parent.frame()) : NAs introduced by coercion
+
+[Import] 合并各季度数据...
+[Import] 合并后（去重前）: demo 43306, drug 235519, reac 149278, indi 189442, outc 45644
+[Import] 去除 deleted cases: 43306 -> 43091 (删除 215)
+[Import] 去重: 原始版本 43091 -> primaryid 去重后 43090 -> caseid 去重后 34643
+
+[Import] 完成。已保存 data/interim/faers_filtered_all.rds
+[Import] demo 34643, drug 181884, reac 115124, indi 147011, outc 36769
+[Import] 覆盖季度数: 71 (预期 90)
+[Import] 季度范围: 2008Q4 .. 2026Q2

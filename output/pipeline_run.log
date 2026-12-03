@@ -1,0 +1,604 @@
+﻿Rscript.exe : [Config] 项目路径: d:/ContourInterpolation/MedArticle
+At line:15 char:6469
++ ... pgrep\bin'; & "C:\Program Files\R\R-4.6.0\bin\Rscript.exe" "d:\Contou ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([Config] 项目路径: ...tion/MedArticle:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+================================================================================
+FAERS数据分析项目 - 完整流程
+================================================================================
+开始时间: 2026-09-02 11:32:29.431998
+
+
+--------------------------------------------------------------------------------
+[1/7] 执行: 01_data_import_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+
+载入程序包：'data.table'
+
+The following object is masked from 'package:base':
+
+    %notin%
+
+
+载入程序包：'arrow'
+
+The following object is masked from 'package:utils':
+
+    timestamp
+
+[Import] 检测到已筛选的数据，直接加载...
+
+===== 数据概览 =====
+Demo: 42375 行
+Drug: 63322 行
+Reac: 152927 行
+Indi: 225288 行
+Outc: 43726 行
+唯一PRIMARYID数: 42375
+
+示例报告:
+   PRIMARYID  CASEID CASEVERSION I_F_CODE EVENT_DT   MFR_DT INIT_FDA_DT
+       <i64>   <int>       <int>   <char>   <char>   <char>       <int>
+1:  63228565 6322856           5        F     2006 20130214    20070530
+2:  78516215 7851621           5        F     <NA> 20130124    20110311
+3:  78730212 7873021           2        F     <NA> 20130124    20110328
+     FDA_DT REPT_COD                    MFR_NUM    MFR_SNDR    AGE AGE_COD
+      <int>   <char>                     <char>      <char> <char>  <char>
+1: 20130225      EXP US-ASTRAZENECA-2007UW12642 ASTRAZENECA     64      YR
+2: 20130207      EXP    GB-RANBAXY-2011R1-42746     RANBAXY     36      YR
+3: 20130207      EXP    GB-RANBAXY-2011R1-42916     RANBAXY     47      YR
+   GNDR_COD  E_SUB     WT WT_COD  REPT_DT TO_MFR OCCP_COD REPORTER_COUNTRY
+     <char> <char> <char> <char>   <char> <char>   <char>           <char>
+1:        F      Y   77.1     KG 20130225   <NA>       CN               US
+2:        F      Y   <NA>   <NA> 20130207   <NA>       OT               GB
+3:        F      Y   <NA>   <NA> 20130207   <NA>       OT               GB
+   OCCR_COUNTRY source_quarter AUTH_NUM LIT_REF AGE_GRP    SEX
+         <char>         <char>   <char>  <char>  <char> <char>
+1:           US         2013Q1     <NA>    <NA>    <NA>   <NA>
+2:           GB         2013Q1     <NA>    <NA>    <NA>   <NA>
+3:           GB         2013Q1     <NA>    <NA>    <NA>   <NA>
+
+示例药物:
+   PRIMARYID   DRUGNAME
+       <i64>     <char>
+1:  63228565     VIMPAT
+2:  78516215 Lacosamide
+3:  78516215 Lacosamide
+4:  78516215 Lacosamide
+5:  78730212 Lacosamide
+
+示例不良反应:
+   PRIMARYID                         PT
+       <i64>                     <char>
+1:  63228565 Arteriovenous malformation
+2:  63228565                 Convulsion
+3:  63228565      Drug hypersensitivity
+4:  63228565                  Dysphonia
+5:  63228565                   Dyspnoea
+
+
+--------------------------------------------------------------------------------
+[2/7] 执行: 02_data_filter_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+[Filter] 已加载数据
+  Demo: 42375 行
+  Drug: 63322 行
+  Reac: 152927 行
+
+[Filter] 步骤1: 按药物分组...
+  药物 Perampanel: 6725 条报告
+  药物 Lacosamide: 32979 条报告
+  药物 Brivaracetam: 6883 条报告
+
+[Filter] 步骤2: 角色限定(PS)...
+  药物 Perampanel (PS): 2442 条报告
+  药物 Lacosamide (PS): 14355 条报告
+  药物 Brivaracetam (PS): 3789 条报告
+
+[Filter] 步骤3: 年龄限定(4-17岁)...
+  药物 Perampanel (年龄4-17): 352 条报告
+  药物 Lacosamide (年龄4-17): 790 条报告
+  药物 Brivaracetam (年龄4-17): 174 条报告
+
+[Filter] 筛选完成，各药物子数据集已保存至 data/processed/
+[Filter] Perampanel:   352 条报告
+[Filter] Lacosamide:   790 条报告
+[Filter] Brivaracetam: 174 条报告
+
+===== 各药物数据概览 =====
+
+Perampanel:
+  Demo: 352, Drug: 1008, Reac: 911, Indi: 1051, Outc: 350
+  年龄范围: 4.0 - 17.0 岁
+
+Lacosamide:
+  Demo: 790, Drug: 1418, Reac: 2124, Indi: 3004, Outc: 768
+  年龄范围: 4.0 - 17.0 岁
+
+Brivaracetam:
+  Demo: 174, Drug: 290, Reac: 640, Indi: 506, Outc: 167
+  年龄范围: 4.0 - 17.0 岁
+
+
+--------------------------------------------------------------------------------
+[3/7] 执行: 04_baseline_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+[Baseline] 加载 Perampanel: 352 条报告
+[Baseline] 加载 Lacosamide: 790 条报告
+[Baseline] 加载 Brivaracetam: 174 条报告
+
+
+================================================================================
+Table 1. 基线特征
+================================================================================
+特征                    Perampanel      Lacosamide    Brivaracetam
+----------------------------------------------------------------- 
+报告数 (N)                    352             790             174
+性别, n (%)                                                       
+年龄 (岁)                                                        
+  均值 ± 标准差     12.4 ± 3.8     10.9 ± 4.2     12.0 ± 4.1
+  中位数                     13.0            11.0            13.0
+  范围                        4-17            4-17            4-17
+年龄分层, n                                                     
+  学龄前 (4-5岁)              21             107              16
+  学龄期 (6-11岁)              97             314              53
+  青春期 (12-17岁)             234             369             105
+严重结局, n                  203             310              58
+
+
+
+================================================================================
+常见不良反应 (Top 10)
+================================================================================
+
+Perampanel:
+   1. Aggression                                            66
+   2. Somnolence                                            33
+   3. Seizure                                               31
+   4. Dizziness                                             17
+   5. Status epilepticus                                    17
+   6. Suicidal ideation                                     17
+   7. Agitation                                             16
+   8. Suicide attempt                                       16
+   9. Altered state of consciousness                        15
+  10. Psychotic disorder                                    14
+
+Lacosamide:
+   1. Off label use                                        212
+   2. Seizure                                              188
+   3. Drug ineffective                                      74
+   4. Epilepsy                                              65
+   5. Multiple-drug resistance                              44
+   6. Somnolence                                            38
+   7. Status epilepticus                                    33
+   8. Generalised tonic-clonic seizure                      30
+   9. No adverse event                                      29
+  10. Overdose                                              26
+
+Brivaracetam:
+   1. Seizure                                               91
+   2. Off label use                                         50
+   3. Drug ineffective                                      20
+   4. Intentional product misuse                            15
+   5. Aggression                                            14
+   6. Somnolence                                            12
+   7. Fatigue                                               12
+   8. Epilepsy                                              11
+   9. Insomnia                                              11
+  10. Weight increased                                      10
+
+[Baseline] 结果已保存至 data/processed/baseline_results.rds
+
+
+--------------------------------------------------------------------------------
+[4/7] 执行: 05_clinical_features_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+[Clinical] 开始临床特征分析...
+
+[Clinical] 1. 严重程度分析...
+
+严重程度分布:
+
+Perampanel: 203/352 (57.7%) 严重结局
+  - 住院: 173
+  - 其他: 127
+  - 危及生命: 26
+  - 死亡: 15
+  - 残疾: 9
+
+Lacosamide: 310/790 (39.2%) 严重结局
+  - 其他: 430
+  - 住院: 270
+  - 死亡: 38
+  - 危及生命: 20
+  - 残疾: 8
+  - 需要干预: 2
+
+Brivaracetam: 58/174 (33.3%) 严重结局
+  - 其他: 108
+  - 住院: 44
+  - 死亡: 8
+  - 残疾: 4
+  - 危及生命: 3
+
+[Clinical] 2. 潜伏期分析...
+
+潜伏期分析结果:
+Perampanel: 中位潜伏期 3 月 (IQR: 1-7, 范围: 0-114 月, n=273)
+Lacosamide: 中位潜伏期 6 月 (IQR: 2-18, 范围: 0-120 月, n=436)
+Brivaracetam: 中位潜伏期 4 月 (IQR: 1-10, 范围: 0-119 月, n=108)
+
+[Clinical] 3. 停药转归分析...
+
+停药转归分析结果:
+Perampanel: 96 份目标事件报告 (停药转归信息需结合临床资料进一步分析)
+Lacosamide: 33 份目标事件报告 (停药转归信息需结合临床资料进一步分析)
+Brivaracetam: 19 份目标事件报告 (停药转归信息需结合临床资料进一步分析)
+
+[Clinical] 结果已保存至 data/processed/clinical_results.rds
+
+
+--------------------------------------------------------------------------------
+[5/7] 执行: 06_signal_detection_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+
+Perampanel: 总报告数 352
+Top15 PT:
+                                PT     N   Pct
+                            <char> <int> <num>
+ 1:                     Aggression    66  18.8
+ 2:                     Somnolence    33   9.4
+ 3:                        Seizure    31   8.8
+ 4:                      Dizziness    17   4.8
+ 5:             Status epilepticus    17   4.8
+ 6:              Suicidal ideation    17   4.8
+ 7:                      Agitation    16   4.5
+ 8:                Suicide attempt    16   4.5
+ 9: Altered state of consciousness    15   4.3
+10:             Psychotic disorder    14   4.0
+11:                       Epilepsy    14   4.0
+12:                      Pneumonia    14   4.0
+13:           Intentional overdose    12   3.4
+14:                   Irritability    12   3.4
+15:                           Fall    11   3.1
+  修改前（旧PT正则）报告数: 114
+
+Lacosamide: 总报告数 790
+Top15 PT:
+                                  PT     N   Pct
+                              <char> <int> <num>
+ 1:                    Off label use   212  26.8
+ 2:                          Seizure   188  23.8
+ 3:                 Drug ineffective    74   9.4
+ 4:                         Epilepsy    65   8.2
+ 5:         Multiple-drug resistance    44   5.6
+ 6:                       Somnolence    38   4.8
+ 7:               Status epilepticus    33   4.2
+ 8: Generalised tonic-clonic seizure    30   3.8
+ 9:                 No adverse event    29   3.7
+10:                         Overdose    26   3.3
+11:                         Vomiting    26   3.3
+12:                        Dizziness    25   3.2
+13:               Petit mal epilepsy    21   2.7
+14:       Intentional product misuse    21   2.7
+15:                       Convulsion    18   2.3
+  修改前（旧PT正则）报告数: 56
+
+Brivaracetam: 总报告数 174
+Top15 PT:
+                                  PT     N   Pct
+                              <char> <int> <num>
+ 1:                          Seizure    91  52.3
+ 2:                    Off label use    50  28.7
+ 3:                 Drug ineffective    20  11.5
+ 4:       Intentional product misuse    15   8.6
+ 5:                       Aggression    14   8.0
+ 6:                       Somnolence    12   6.9
+ 7:                          Fatigue    12   6.9
+ 8:                         Epilepsy    11   6.3
+ 9:                         Insomnia    11   6.3
+10:                 Weight increased    10   5.7
+11:                Product use issue    10   5.7
+12:                           Nausea     8   4.6
+13:              Therapy interrupted     8   4.6
+14:               Status epilepticus     7   4.0
+15: Generalised tonic-clonic seizure     7   4.0
+  修改前（旧PT正则）报告数: 30
+
+数据量对比表（修改前 vs 修改后）:
+           Drug N_before N_after Increase
+         <char>    <int>   <int>    <int>
+1:   Perampanel      114     352      238
+2:   Lacosamide       56     790      734
+3: Brivaracetam       30     174      144
+
+[Signal] 结果已保存至 d:/ContourInterpolation/MedArticle/data/processed/signal_results.rds
+
+
+--------------------------------------------------------------------------------
+[6/7] 执行: 07_subgroup_analysis_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+[Subgroup] 开始亚组分析...
+[Subgroup] 加载全量数据: Perampanel (352 条报告)
+[Subgroup] 加载全量数据: Lacosamide (790 条报告)
+[Subgroup] 加载全量数据: Brivaracetam (174 条报告)
+
+[Subgroup] 1. 单药 vs 联合用药分析...
+
+单药 vs 联合用药分析结果（有任何不良事件的报告）:
+药物                单药(n)       联合(n)   单药事件%   联合事件%
+--------------------------------------------------------------------------- 
+Perampanel                  352               0           100.0             0.0
+Lacosamide                  790               0           100.0             0.0
+Brivaracetam                174               0           100.0             0.0
+
+[Subgroup] 2. 主要不良信号年龄分层...
+
+主要不良信号年龄分层结果 (Top15 PT x 3 年龄组):
+
+[Perampanel]
+                                PT       Age_Group     N
+                            <char>          <char> <int>
+ 1:                     Aggression   学龄前(4-5岁)     0
+ 2:                     Aggression  学龄期(6-11岁)    14
+ 3:                     Aggression 青春期(12-17岁)    52
+ 4:                     Somnolence   学龄前(4-5岁)     4
+ 5:                     Somnolence  学龄期(6-11岁)    15
+ 6:                     Somnolence 青春期(12-17岁)    14
+ 7:                        Seizure   学龄前(4-5岁)     2
+ 8:                        Seizure  学龄期(6-11岁)    11
+ 9:                        Seizure 青春期(12-17岁)    18
+10:                      Dizziness   学龄前(4-5岁)     1
+11:                      Dizziness  学龄期(6-11岁)     4
+12:                      Dizziness 青春期(12-17岁)    12
+13:             Status epilepticus   学龄前(4-5岁)     0
+14:             Status epilepticus  学龄期(6-11岁)     4
+15:             Status epilepticus 青春期(12-17岁)    13
+16:              Suicidal ideation   学龄前(4-5岁)     0
+17:              Suicidal ideation  学龄期(6-11岁)     2
+18:              Suicidal ideation 青春期(12-17岁)    15
+19:                      Agitation   学龄前(4-5岁)     0
+20:                      Agitation  学龄期(6-11岁)     2
+21:                      Agitation 青春期(12-17岁)    14
+22:                Suicide attempt   学龄前(4-5岁)     0
+23:                Suicide attempt  学龄期(6-11岁)     2
+24:                Suicide attempt 青春期(12-17岁)    14
+25: Altered state of consciousness   学龄前(4-5岁)     0
+26: Altered state of consciousness  学龄期(6-11岁)     2
+27: Altered state of consciousness 青春期(12-17岁)    13
+28:             Psychotic disorder   学龄前(4-5岁)     0
+29:             Psychotic disorder  学龄期(6-11岁)     3
+30:             Psychotic disorder 青春期(12-17岁)    11
+31:                       Epilepsy   学龄前(4-5岁)     1
+32:                       Epilepsy  学龄期(6-11岁)     6
+33:                       Epilepsy 青春期(12-17岁)     7
+34:                      Pneumonia   学龄前(4-5岁)     3
+35:                      Pneumonia  学龄期(6-11岁)     1
+36:                      Pneumonia 青春期(12-17岁)    10
+37:           Intentional overdose   学龄前(4-5岁)     0
+38:           Intentional overdose  学龄期(6-11岁)     0
+39:           Intentional overdose 青春期(12-17岁)    12
+40:                   Irritability   学龄前(4-5岁)     1
+41:                   Irritability  学龄期(6-11岁)     4
+42:                   Irritability 青春期(12-17岁)     7
+43:                           Fall   学龄前(4-5岁)     0
+44:                           Fall  学龄期(6-11岁)     0
+45:                           Fall 青春期(12-17岁)    11
+                                PT       Age_Group     N
+                            <char>          <char> <int>
+
+[Lacosamide]
+                                  PT       Age_Group     N
+                              <char>          <char> <int>
+ 1:                    Off label use   学龄前(4-5岁)    28
+ 2:                    Off label use  学龄期(6-11岁)    88
+ 3:                    Off label use 青春期(12-17岁)    96
+ 4:                          Seizure   学龄前(4-5岁)    24
+ 5:                          Seizure  学龄期(6-11岁)    75
+ 6:                          Seizure 青春期(12-17岁)    89
+ 7:                 Drug ineffective   学龄前(4-5岁)    17
+ 8:                 Drug ineffective  学龄期(6-11岁)    34
+ 9:                 Drug ineffective 青春期(12-17岁)    23
+10:                         Epilepsy   学龄前(4-5岁)    12
+11:                         Epilepsy  学龄期(6-11岁)    21
+12:                         Epilepsy 青春期(12-17岁)    32
+13:         Multiple-drug resistance   学龄前(4-5岁)     5
+14:         Multiple-drug resistance  学龄期(6-11岁)    22
+15:         Multiple-drug resistance 青春期(12-17岁)    17
+16:                       Somnolence   学龄前(4-5岁)     4
+17:                       Somnolence  学龄期(6-11岁)    16
+18:                       Somnolence 青春期(12-17岁)    18
+19:               Status epilepticus   学龄前(4-5岁)     1
+20:               Status epilepticus  学龄期(6-11岁)    13
+21:               Status epilepticus 青春期(12-17岁)    19
+22: Generalised tonic-clonic seizure   学龄前(4-5岁)     6
+23: Generalised tonic-clonic seizure  学龄期(6-11岁)    11
+24: Generalised tonic-clonic seizure 青春期(12-17岁)    13
+25:                 No adverse event   学龄前(4-5岁)     5
+26:                 No adverse event  学龄期(6-11岁)    13
+27:                 No adverse event 青春期(12-17岁)    11
+28:                         Overdose   学龄前(4-5岁)     0
+29:                         Overdose  学龄期(6-11岁)     6
+30:                         Overdose 青春期(12-17岁)    20
+31:                         Vomiting   学龄前(4-5岁)     4
+32:                         Vomiting  学龄期(6-11岁)    12
+33:                         Vomiting 青春期(12-17岁)    10
+34:                        Dizziness   学龄前(4-5岁)     6
+35:                        Dizziness  学龄期(6-11岁)    11
+36:                        Dizziness 青春期(12-17岁)     8
+37:               Petit mal epilepsy   学龄前(4-5岁)     7
+38:               Petit mal epilepsy  学龄期(6-11岁)    12
+39:               Petit mal epilepsy 青春期(12-17岁)     2
+40:       Intentional product misuse   学龄前(4-5岁)     6
+41:       Intentional product misuse  学龄期(6-11岁)     7
+42:       Intentional product misuse 青春期(12-17岁)     8
+43:                       Convulsion   学龄前(4-5岁)     1
+44:                       Convulsion  学龄期(6-11岁)     5
+45:                       Convulsion 青春期(12-17岁)    12
+                                  PT       Age_Group     N
+                              <char>          <char> <int>
+
+[Brivaracetam]
+                                  PT       Age_Group     N
+                              <char>          <char> <int>
+ 1:                          Seizure   学龄前(4-5岁)    10
+ 2:                          Seizure  学龄期(6-11岁)    23
+ 3:                          Seizure 青春期(12-17岁)    58
+ 4:                    Off label use   学龄前(4-5岁)     3
+ 5:                    Off label use  学龄期(6-11岁)    20
+ 6:                    Off label use 青春期(12-17岁)    27
+ 7:                 Drug ineffective   学龄前(4-5岁)     1
+ 8:                 Drug ineffective  学龄期(6-11岁)     6
+ 9:                 Drug ineffective 青春期(12-17岁)    13
+10:       Intentional product misuse   学龄前(4-5岁)     0
+11:       Intentional product misuse  学龄期(6-11岁)     4
+12:       Intentional product misuse 青春期(12-17岁)    11
+13:                       Aggression   学龄前(4-5岁)     0
+14:                       Aggression  学龄期(6-11岁)     6
+15:                       Aggression 青春期(12-17岁)     8
+16:                       Somnolence   学龄前(4-5岁)     0
+17:                       Somnolence  学龄期(6-11岁)     5
+18:                       Somnolence 青春期(12-17岁)     7
+19:                          Fatigue   学龄前(4-5岁)     1
+20:                          Fatigue  学龄期(6-11岁)     5
+21:                          Fatigue 青春期(12-17岁)     6
+22:                         Epilepsy   学龄前(4-5岁)     1
+23:                         Epilepsy  学龄期(6-11岁)     4
+24:                         Epilepsy 青春期(12-17岁)     6
+25:                         Insomnia   学龄前(4-5岁)     0
+26:                         Insomnia  学龄期(6-11岁)     3
+27:                         Insomnia 青春期(12-17岁)     8
+28:                 Weight increased   学龄前(4-5岁)     0
+29:                 Weight increased  学龄期(6-11岁)     1
+30:                 Weight increased 青春期(12-17岁)     9
+31:                Product use issue   学龄前(4-5岁)     4
+32:                Product use issue  学龄期(6-11岁)     1
+33:                Product use issue 青春期(12-17岁)     5
+34:                           Nausea   学龄前(4-5岁)     0
+35:                           Nausea  学龄期(6-11岁)     1
+36:                           Nausea 青春期(12-17岁)     7
+37:              Therapy interrupted   学龄前(4-5岁)     0
+38:              Therapy interrupted  学龄期(6-11岁)     2
+39:              Therapy interrupted 青春期(12-17岁)     6
+40:               Status epilepticus   学龄前(4-5岁)     1
+41:               Status epilepticus  学龄期(6-11岁)     3
+42:               Status epilepticus 青春期(12-17岁)     3
+43: Generalised tonic-clonic seizure   学龄前(4-5岁)     2
+44: Generalised tonic-clonic seizure  学龄期(6-11岁)     0
+45: Generalised tonic-clonic seizure 青春期(12-17岁)     5
+                                  PT       Age_Group     N
+                              <char>          <char> <int>
+
+[Subgroup] 结果已保存至 data/processed/subgroup_results.rds
+
+
+--------------------------------------------------------------------------------
+[7/7] 执行: 08_visualization_v2.R
+--------------------------------------------------------------------------------
+[Config] 项目路径: d:/ContourInterpolation/MedArticle
+[Config] 数据范围: 2012q4 - 2026q1
+[Config] 目标药物: perampanel, lacosamide, brivaracetam
+[Config] 年龄范围: 4-17 岁
+[Config] 攻击行为PT数: 19
+[Config] 自杀意念PT数: 11
+[Config] 癫痫适应症PT数: 23
+[Viz] 开始生成可视化图表...
+
+[Viz] 1. 生成基线特征柱状图...
+  保存: fig1_report_counts.png
+
+[Viz] 2. 生成年龄分布图...
+  加载年龄数据: Perampanel (faers_perampanel_filtered_all.rds)
+  加载年龄数据: Lacosamide (faers_lacosamide_filtered_all.rds)
+  加载年龄数据: Brivaracetam (faers_brivaracetam_filtered_all.rds)
+  保存: fig2_age_distribution.png
+
+[Viz] 3. 生成年龄分层柱状图...
+  保存: fig3_age_groups.png
+
+[Viz] 4. 生成单药vs联合用药比较图...
+  保存: fig4_monotherapy.png
+
+[Viz] 5. 生成严重结局比较图...
+  保存: fig5_severity.png
+
+[Viz] 6. 生成各药物 Top15 主要不良信号图...
+  保存: fig6_top15_signals.png
+
+[Viz] 7. 生成主要不良信号×年龄组热图...
+  保存: fig7_top15_age_heatmap.png
+
+[Viz] 8. 生成修改前后数据量对比图...
+  保存: fig8_volume_comparison.png
+
+[Viz] 生成图表汇总...
+
+已生成的图表:
+  1. fig1_report_counts.png - 各药物报告数
+  2. fig2_age_distribution.png - 年龄分布
+  3. fig3_age_groups.png - 年龄分层报告数
+  4. fig4_monotherapy.png - 单药vs联合用药
+  5. fig5_severity.png - 严重结局比例
+  6. fig6_top15_signals.png - 各药物 Top15 主要不良信号
+  7. fig7_top15_age_heatmap.png - 主要不良信号×年龄组热图
+  8. fig8_volume_comparison.png - 修改前后数据量对比
+
+[Viz] 所有图表已保存至: d:/ContourInterpolation/MedArticle/data/processed/figures
+
+
+================================================================================
+流程执行完成
+================================================================================
+开始时间: 2026-09-02 11:32:29.431998
+结束时间: 2026-09-02 11:32:36.79443
+总耗时: 0.1 分钟
